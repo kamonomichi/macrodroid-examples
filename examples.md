@@ -751,6 +751,68 @@ YouTube アプリのコメント欄で、英語などのコメントの「日本
 
 ---
 
+## 23. YouTubeを閉じたらSpotifyを戻す（2026-11_Android17）  
+**File:** `YouTubeを閉じたらSpotifyを戻す（2026-11_Android17）.macro`  
+**Article:** https://kamonomichi.com/spotify-resume/
+
+### **Purpose**
+YouTube を閉じたとき、変数「Spotifyを戻す」が True なら Spotify を再生し、変数を False に戻す（「YouTubeで止まったSpotifyを覚える」と組で使う）。
+
+### **Trigger**
+- アプリを起動/終了：アプリを終了時（YouTube）
+
+### **Action**
+- 次のアクション実行前に待機：1秒
+- メディアを操作：メディアセッションのコントロール・再生する（Spotify）
+- 変数を設定：グローバル変数「Spotifyを戻す」を False
+
+### **Constraint**
+- 変数：Spotifyを戻す = True
+
+### **Logic**
+- 1つのマクロで「YouTube を閉じるまで待つ」形にすると、YouTube を開いて少しあとに動画を再生したとき閉じたことを拾えなかったため、2本に分けた
+- False に戻さないと、次に YouTube を閉じたときも Spotify が鳴る
+
+### **Notes**
+- 「メディアセッションのコントロール」には MacroDroid の「通知へのアクセス」の許可が必要
+- YouTube が小窓で続いていても、ホームに戻った時点で Spotify が再生された
+- YouTube 以外のアプリでは試していない
+
+### **OS Considerations**
+- Android 17（Pixel 9a・MacroDroid 6.2.9・Spotify 9.2.2・YouTube 21.47）で動作を確認（記事）
+
+---
+
+## 24. YouTubeで止まったSpotifyを覚える（2026-11_Android17）  
+**File:** `YouTubeで止まったSpotifyを覚える（2026-11_Android17）.macro`  
+**Article:** https://kamonomichi.com/spotify-resume/
+
+### **Purpose**
+YouTube を見ている間に Spotify が止まったら、グローバル変数「Spotifyを戻す」を True にして覚えておく（「YouTubeを閉じたらSpotifyを戻す」と組で使う）。
+
+### **Trigger**
+- 音楽/サウンド再生：停止時・一部の選択アプリのみ（Spotify）＋トリガーの条件 実行中のアプリ：フォアグラウンドで実行中（YouTube）
+
+### **Action**
+- 変数を設定：グローバル変数「Spotifyを戻す」（真偽）を True
+
+### **Constraint**
+- 
+
+### **Logic**
+- YouTube は音を丸ごと取るので、閉じても Spotify は自分で再生に戻らない（X・Googleフォトは少しの間だけなので戻る）
+- YouTube を開く前から Spotify を止めていた場合は変数が True にならず、閉じても鳴らない
+
+### **Notes**
+- 2本とも取り込む。変数「Spotifyを戻す」は取り込むと作られる
+- アプリを選ぶには MacroDroid に「通知へのアクセス」の許可が必要（画面の説明より）
+- YouTube を開いている間に自分で Spotify を止めても True になり、閉じると再生される
+
+### **OS Considerations**
+- Android 17（Pixel 9a・MacroDroid 6.2.9・Spotify 9.2.2・YouTube 21.47）で動作を確認（記事）
+
+---
+
 # 🧠 Author
 
 **Kamo**  
